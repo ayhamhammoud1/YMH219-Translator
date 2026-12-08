@@ -89,9 +89,9 @@ public sealed class CeviriFormu : Form
         dilSatiri.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         dilSatiri.Controls.Add(DilAlani("Kaynak dil", kaynak), 0, 0);
         degistir.AccessibleName = "Dilleri değiştir";
-        degistir.Anchor = AnchorStyles.Bottom;
-        degistir.Size = new Size(40, 34);
-        degistir.Margin = new Padding(0, 0, 0, 15);
+        degistir.Anchor = AnchorStyles.Top;
+        degistir.Size = new Size(40, 32);
+        degistir.Margin = new Padding(0, 21, 0, 0);
         dilSatiri.Controls.Add(degistir, 1, 0);
         dilSatiri.Controls.Add(DilAlani("Hedef dil", hedef), 2, 0);
         icerik.Controls.Add(dilSatiri, 0, 0);

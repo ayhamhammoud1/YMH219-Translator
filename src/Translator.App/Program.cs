@@ -11,6 +11,7 @@ static class Program
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
+        using var istemci = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
+        Application.Run(new CeviriFormu(new Translator.Core.CeviriServisi(istemci)));
     }    
 }

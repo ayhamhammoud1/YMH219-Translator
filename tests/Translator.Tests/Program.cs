@@ -16,27 +16,27 @@ var testler = new (string Ad, Func<Task> Calistir)[]
         }));
         Esit("A & B", await new CeviriServisi(client).CevirAsync(" A & B ", en, tr));
     }),
-    ("Boş metin isteği sunucuya gönderilmez", () => GirdiHatasi("  ", tr, "metni yazın")),
-    ("Aynı dil isteği sunucuya gönderilmez", () => GirdiHatasi("Hello", en, "farklı olmalıdır")),
+    ("Boş metin isteği sunucuya gönderilmez", () => GirdiHatasi("  ", tr, "Enter some text")),
+    ("Aynı dil isteği sunucuya gönderilmez", () => GirdiHatasi("Hello", en, "Choose different source and target languages")),
     ("500 bayt sınırı UTF-8 üzerinden hesaplanır", async () =>
     {
         Esit<string?>(null, CeviriServisi.GirdiyiDogrula(new string('ş', 250), en, tr));
-        await GirdiHatasi(new string('ş', 251), tr, "500 baytı aşıyor");
+        await GirdiHatasi(new string('ş', 251), tr, "exceeds 500 bytes");
     }),
     ("Ağ hatası", () => HataBekle(
-        (_, _) => throw new HttpRequestException("Ağ kapalı"), "İnternet bağlantınızı")),
+        (_, _) => throw new HttpRequestException("Ağ kapalı"), "Check your internet connection")),
     ("Zaman aşımı", () => HataBekle(
-        (_, _) => throw new TaskCanceledException("Zaman aşımı"), "zaman aşımına")),
+        (_, _) => throw new TaskCanceledException("Zaman aşımı"), "timed out")),
     ("HTTP 503", () => HataBekle(
-        (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)), "ulaşılamıyor")),
+        (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)), "is unavailable")),
     ("HTTP 429", () => HataBekle(
-        (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)), "kullanım sınırına")),
+        (_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.TooManyRequests)), "usage limit")),
     ("JSON içindeki kota hatası", () => HataBekle(
-        (_, _) => Task.FromResult(Json("""{"responseStatus":"429","responseData":null}""")), "kullanım sınırına")),
+        (_, _) => Task.FromResult(Json("""{"responseStatus":"429","responseData":null}""")), "usage limit")),
     ("Bozuk JSON", () => HataBekle(
-        (_, _) => Task.FromResult(Json("invalid")), "yanıtı okunamadı")),
+        (_, _) => Task.FromResult(Json("invalid")), "could not be read")),
     ("Eksik çeviri", () => HataBekle(
-        (_, _) => Task.FromResult(Json("""{"responseStatus":200,"responseData":{}}""")), "bir çeviri döndürmedi")),
+        (_, _) => Task.FromResult(Json("""{"responseStatus":200,"responseData":{}}""")), "returned no translation")),
     ("İstek iptal edilebilir", async () =>
     {
         using var kaynak = new CancellationTokenSource();

@@ -1,6 +1,6 @@
 # Çok Dilli Çeviri
 
-YMH 219 Nesne Tabanlı Programlama dersi için hazırlanmış bir Windows Forms uygulaması. Kaynak ve hedef dil seçildiğinde metni MyMemory API'ye gönderir ve çeviriyi aynı ekranda gösterir.
+YMH 219 Nesne Tabanlı Programlama dersi için hazırlanmış bir Windows Forms uygulaması. Kaynak ve hedef dil seçildiğinde metni MyMemory API'ye gönderir ve çeviriyi aynı ekranda gösterir. Uygulama arayüzü İngilizcedir.
 
 **Öğrenci:** Ayham Nawaf Hammoud · **Öğrenci numarası:** 240541613
 
@@ -39,11 +39,11 @@ C# ve .NET 10 kullanıldı. Ek NuGet paketi gerekmez. MyMemory'nin anahtar gerek
 
 **İngilizceden Türkçeye başarılı çeviri**
 
-![İngilizce metin, Türkçe çeviri ve başarılı işlem bildirimi](docs/ceviri.jpg)
+![İngilizce arayüzde kaynak metin ve Türkçe çeviri](docs/translation.png)
 
 **Bağlantı hatası benzetiminde gösterilen uyarı**
 
-![Bağlantı hatası mesajı ve açık kalan çeviri penceresi](docs/baglanti-hatasi.jpg)
+![İngilizce bağlantı hatası mesajı ve açık kalan çeviri penceresi](docs/connection-error.png)
 
 ## Testler
 
@@ -52,7 +52,7 @@ dotnet build -c Release
 dotnet run --project tests/Translator.Tests -c Release
 ```
 
-Otomatik testler başarılı yanıtı, URL kodlamasını, giriş doğrulamasını, ağ hatasını, zaman aşımını, servis kotasını, bozuk yanıtı ve iptali kapsar. Arayüzü denemek için İngilizceden Türkçeye **Good morning!** yazıp **Çevir** düğmesine basın. Ardından internet bağlantısı yokken aynı isteği tekrarlayın ve uygulamanın uyarı gösterip açık kaldığını kontrol edin.
+Otomatik testler başarılı yanıtı, URL kodlamasını, giriş doğrulamasını, ağ hatasını, zaman aşımını, servis kotasını, bozuk yanıtı ve iptali kapsar. Arayüzü denemek için İngilizceden Türkçeye **Good morning!** yazıp **Translate** düğmesine basın. Ardından internet bağlantısı yokken aynı isteği tekrarlayın ve uygulamanın uyarı gösterip açık kaldığını kontrol edin.
 
 ## Bilinen sınırlamalar
 

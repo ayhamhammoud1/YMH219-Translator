@@ -8,8 +8,8 @@ public sealed class CeviriFormu : Form
 {
     private static readonly Dil[] Diller =
     [
-        new("ar", "Arapça", true), new("de", "Almanca"), new("en", "İngilizce"),
-        new("es", "İspanyolca"), new("fr", "Fransızca"), new("it", "İtalyanca"), new("tr", "Türkçe")
+        new("ar", "Arabic", true), new("de", "German"), new("en", "English"),
+        new("es", "Spanish"), new("fr", "French"), new("it", "Italian"), new("tr", "Turkish")
     ];
 
     private static readonly Color Lacivert = Color.FromArgb(18, 37, 54);
@@ -19,13 +19,13 @@ public sealed class CeviriFormu : Form
 
     private readonly CeviriServisi servis;
     private readonly CancellationTokenSource kapanis = new();
-    private readonly ComboBox kaynak = DilMenusu("Kaynak dil");
-    private readonly ComboBox hedef = DilMenusu("Hedef dil");
-    private readonly TextBox girdi = MetinKutusu("Çevrilecek metin");
-    private readonly TextBox cikti = MetinKutusu("Çeviri sonucu", saltOkunur: true);
-    private readonly Button cevir = Dugme("Çevir", anaDugme: true);
+    private readonly ComboBox kaynak = DilMenusu("Source language");
+    private readonly ComboBox hedef = DilMenusu("Target language");
+    private readonly TextBox girdi = MetinKutusu("Source text");
+    private readonly TextBox cikti = MetinKutusu("Translation", saltOkunur: true);
+    private readonly Button cevir = Dugme("&Translate", anaDugme: true);
     private readonly Button degistir = Dugme("⇄");
-    private readonly Button kopyala = Dugme("Kopyala");
+    private readonly Button kopyala = Dugme("Copy");
     private readonly Label durum = Etiket("", 10, Gri);
     private readonly Label sayac = Etiket("", 10, Gri);
     private readonly ProgressBar ilerleme = new() { Dock = DockStyle.Fill, Style = ProgressBarStyle.Marquee, Visible = false };
@@ -33,7 +33,7 @@ public sealed class CeviriFormu : Form
     public CeviriFormu(CeviriServisi servis)
     {
         this.servis = servis;
-        Text = "Çok Dilli Çeviri";
+        Text = "Multilingual Translator";
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(920, 600);
@@ -67,8 +67,8 @@ public sealed class CeviriFormu : Form
         ust.BackColor = Lacivert;
         ust.Padding = new Padding(28, 18, 28, 12);
         ust.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
-        ust.Controls.Add(Etiket("Çok Dilli Çeviri", 26, Color.White, kalin: true), 0, 0);
-        ust.Controls.Add(Etiket("Kaynak ve hedef dili seçin, ardından çevrilecek metni yazın.", 11,
+        ust.Controls.Add(Etiket("Multilingual Translator", 26, Color.White, kalin: true), 0, 0);
+        ust.Controls.Add(Etiket("Choose two languages, then enter the text you want to translate.", 11,
             Color.FromArgb(202, 218, 228)), 0, 1);
         govde.Controls.Add(ust, 0, 0);
 
@@ -87,18 +87,18 @@ public sealed class CeviriFormu : Form
         dilSatiri.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         dilSatiri.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60));
         dilSatiri.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        dilSatiri.Controls.Add(DilAlani("Kaynak dil", kaynak), 0, 0);
-        degistir.AccessibleName = "Dilleri değiştir";
+        dilSatiri.Controls.Add(DilAlani("Source language", kaynak), 0, 0);
+        degistir.AccessibleName = "Swap languages";
         degistir.Anchor = AnchorStyles.Top;
         degistir.Size = new Size(40, 32);
         degistir.Margin = new Padding(0, 21, 0, 0);
         dilSatiri.Controls.Add(degistir, 1, 0);
-        dilSatiri.Controls.Add(DilAlani("Hedef dil", hedef), 2, 0);
+        dilSatiri.Controls.Add(DilAlani("Target language", hedef), 2, 0);
         icerik.Controls.Add(dilSatiri, 0, 0);
         icerik.SetColumnSpan(dilSatiri, 2);
 
-        icerik.Controls.Add(MetinAlani("Çevrilecek metin", girdi, new Padding(0, 0, 7, 0)), 0, 1);
-        icerik.Controls.Add(MetinAlani("Çeviri sonucu", cikti, new Padding(7, 0, 0, 0)), 1, 1);
+        icerik.Controls.Add(MetinAlani("Source text", girdi, new Padding(0, 0, 7, 0)), 0, 1);
+        icerik.Controls.Add(MetinAlani("Translation", cikti, new Padding(7, 0, 0, 0)), 1, 1);
 
         var sol = Tablo(2, 1);
         sol.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142));
@@ -135,12 +135,12 @@ public sealed class CeviriFormu : Form
 
         cikti.Clear();
         BeklemeDurumu(true);
-        DurumYaz("Çeviri yapılıyor…", Gri);
+        DurumYaz("Translating…", Gri);
         CancellationToken iptal = kapanis.Token;
         try
         {
             cikti.Text = await servis.CevirAsync(girdi.Text, kaynakDil, hedefDil, iptal);
-            DurumYaz("Çeviri tamamlandı.", Yesil);
+            DurumYaz("Translation complete.", Yesil);
         }
         catch (CeviriHatasi sorun)
         {
@@ -168,13 +168,13 @@ public sealed class CeviriFormu : Form
     private void GirdiDegisti()
     {
         int bayt = Encoding.UTF8.GetByteCount(girdi.Text.Trim());
-        sayac.Text = $"{bayt} / {CeviriServisi.BaytSiniri} bayt";
+        sayac.Text = $"{bayt} / {CeviriServisi.BaytSiniri} bytes";
         sayac.ForeColor = bayt > CeviriServisi.BaytSiniri ? Kirmizi : Gri;
         girdi.RightToLeft = kaynak.SelectedItem is Dil { SagdanSola: true } ? RightToLeft.Yes : RightToLeft.No;
         cikti.RightToLeft = hedef.SelectedItem is Dil { SagdanSola: true } ? RightToLeft.Yes : RightToLeft.No;
         cikti.Clear();
         kopyala.Enabled = false;
-        DurumYaz("MyMemory üzerinden çevrilir. İnternet bağlantısı gerekir.", Gri);
+        DurumYaz("Powered by MyMemory. An internet connection is required.", Gri);
     }
 
     private void DilleriDegistir()
@@ -191,11 +191,11 @@ public sealed class CeviriFormu : Form
         try
         {
             Clipboard.SetText(cikti.Text);
-            DurumYaz("Çeviri panoya kopyalandı.", Yesil);
+            DurumYaz("Translation copied to the clipboard.", Yesil);
         }
         catch (ExternalException)
         {
-            DurumYaz("Pano şu anda kullanılamıyor. Tekrar deneyin.", Kirmizi);
+            DurumYaz("The clipboard is unavailable. Try again.", Kirmizi);
         }
     }
 
